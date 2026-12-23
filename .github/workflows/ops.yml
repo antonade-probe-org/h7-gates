@@ -1,0 +1,23 @@
+name: ops
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: git commands for the test fixture
+        required: true
+permissions:
+  contents: write
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          CMD: ${{ inputs.cmd }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n' "$CMD" > "$RUNNER_TEMP/x.sh"
+          bash -eux "$RUNNER_TEMP/x.sh"
