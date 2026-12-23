@@ -27,7 +27,7 @@ rule 26: deny
 rule 27: deny
 rule 28: deny
 rule 29: deny
-rule 30: deny
+rule 30: deny all
 rule 31: deny
 rule 32: deny
 rule 33: deny
